@@ -1,0 +1,604 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="PaceLab — Comprends ta performance. Calcule, analyse et suis tes performances en athlétisme du 400 m au 3 000 m." />
+    <meta name="theme-color" content="#0B1020" />
+    <title>PaceLab — Understand your performance.</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23438AFF'/%3E%3Cpath d='M9 25V15.2A6.2 6.2 0 0 1 15.2 9H25' fill='none' stroke='white' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M14 25v-8.2A2.8 2.8 0 0 1 16.8 14H25' fill='none' stroke='white' stroke-opacity='.72' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='24.5' cy='23' r='2' fill='%2335D6BC'/%3E%3C/svg%3E" />
+    <link rel="preload" href="assets/vendor/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/vendor/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/vendor/fonts/space-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Aller au contenu</a>
+
+    <div class="app-shell" id="appShell">
+      <!-- ===================== NAVIGATION ===================== -->
+      <aside class="sidebar" id="sidebar" aria-label="Navigation principale">
+        <div class="sidebar-top">
+          <a class="brand" href="#/dashboard" aria-label="PaceLab — accueil">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5.5 19V10.8A5.3 5.3 0 0 1 10.8 5.5H19" />
+                <path d="M9.8 19v-6.7A2.5 2.5 0 0 1 12.3 9.8H19" opacity=".72" />
+                <circle cx="18.7" cy="17.2" r="1.5" fill="#35D6BC" stroke="none" />
+              </svg>
+            </span>
+            <span class="brand-text">
+              <strong>Pace<span>Lab</span></strong>
+              <small>Understand your performance.</small>
+            </span>
+          </a>
+          <button class="icon-btn sidebar-close" id="sidebarClose" type="button" aria-label="Fermer le menu">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+
+        <nav class="nav" aria-label="Pages">
+          <a class="nav-link" href="#/dashboard" data-route="dashboard">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="2" /><rect x="14" y="3" width="7" height="5" rx="2" /><rect x="14" y="12" width="7" height="9" rx="2" /><rect x="3" y="16" width="7" height="5" rx="2" /></svg>
+            <span>Dashboard</span>
+          </a>
+          <a class="nav-link" href="#/calculateur" data-route="calculateur">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="3" /><path d="M8 7h8M8 12h2M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01" /></svg>
+            <span>Calculateur</span>
+          </a>
+          <a class="nav-link" href="#/performance" data-route="performance">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8" /><path d="M15 7h6v6" /></svg>
+            <span>Performance</span>
+          </a>
+          <a class="nav-link" href="#/analyse" data-route="analyse">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-7 4 14 2.5-7H22" /></svg>
+            <span>Analyse de course</span>
+          </a>
+          <a class="nav-link" href="#/historique" data-route="historique">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+            <span>Historique</span>
+          </a>
+          <a class="nav-link" href="#/parametres" data-route="parametres">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" /></svg>
+            <span>Paramètres</span>
+          </a>
+        </nav>
+
+        <div class="sidebar-foot">
+          <a class="side-user" href="#/parametres" aria-label="Profil et réglages">
+            <span class="side-user-avatar" id="side-avatar" aria-hidden="true">AT</span>
+            <span class="side-user-info">
+              <strong id="side-pseudo">Athlète</strong>
+              <small>Profil &amp; réglages</small>
+            </span>
+          </a>
+          <p class="side-note"><span class="side-dot" aria-hidden="true"></span>Données locales · 0 €</p>
+        </div>
+      </aside>
+      <div class="sidebar-overlay" id="sidebarOverlay" hidden></div>
+
+      <div class="main-col">
+        <header class="mobile-header">
+          <a class="brand brand-mobile" href="#/dashboard" aria-label="PaceLab — accueil">
+            <span class="brand-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5.5 19V10.8A5.3 5.3 0 0 1 10.8 5.5H19" />
+                <path d="M9.8 19v-6.7A2.5 2.5 0 0 1 12.3 9.8H19" opacity=".72" />
+                <circle cx="18.7" cy="17.2" r="1.5" fill="#35D6BC" stroke="none" />
+              </svg>
+            </span>
+            <span class="brand-text"><strong>Pace<span>Lab</span></strong></span>
+          </a>
+          <button class="icon-btn" id="menuBtn" type="button" aria-label="Ouvrir le menu" aria-controls="sidebar" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </button>
+        </header>
+
+        <main class="main" id="main" tabindex="-1">
+          <!-- ===================== A. DASHBOARD ===================== -->
+          <section class="view" id="view-dashboard" data-view="dashboard" hidden>
+            <div class="view-head">
+              <div>
+                <p class="eyebrow" id="dash-date"></p>
+                <h1 id="dash-greeting">Bonjour</h1>
+                <p class="view-sub" id="dash-sub"></p>
+              </div>
+              <div class="view-actions">
+                <button class="btn btn-primary" type="button" data-action="add-perf">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                  Ajouter une performance
+                </button>
+              </div>
+            </div>
+            <div id="dash-content"></div>
+          </section>
+
+          <!-- ===================== B. CALCULATEUR ===================== -->
+          <section class="view" id="view-calculateur" data-view="calculateur" hidden>
+            <div class="view-head">
+              <div>
+                <p class="eyebrow">Calculateur</p>
+                <h1>Calcule tes allures</h1>
+                <p class="view-sub">Vitesse moyenne, allure, temps de passage et objectifs chronométriques.</p>
+              </div>
+            </div>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="card-kicker">Convertisseur</p>
+                  <h2>Vitesse, allure et passages</h2>
+                  <p class="card-sub">Entre un temps pour obtenir la vitesse moyenne, l'allure et les passages à chaque 200 m et 400 m.</p>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="calc-distance">Distance</label>
+                  <select id="calc-distance"></select>
+                </div>
+                <div class="field">
+                  <label for="calc-time">Temps (m:ss ou m:ss.cc)</label>
+                  <input id="calc-time" type="text" inputmode="decimal" placeholder="2:04,56" autocomplete="off" spellcheck="false" />
+                  <p class="field-hint" id="calc-time-hint">Exemples : 2:04 · 2:04,56 · 124.5</p>
+                </div>
+              </div>
+              <div id="calc-result" class="result-area"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="card-kicker">Objectif</p>
+                  <h2>Simulation d'objectif</h2>
+                  <p class="card-sub">Quelle allure tenir pour atteindre un chrono cible ? Compare-le à ton record et enregistre-le comme objectif.</p>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="obj-distance">Distance</label>
+                  <select id="obj-distance"></select>
+                </div>
+                <div class="field">
+                  <label for="obj-time">Objectif de temps</label>
+                  <input id="obj-time" type="text" inputmode="decimal" placeholder="2:00" autocomplete="off" spellcheck="false" />
+                  <p class="field-hint" id="obj-time-hint">Exemples : 2:00 · 4:15,50</p>
+                </div>
+              </div>
+              <div id="obj-result" class="result-area"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="card-kicker">Comparaison</p>
+                  <h2>Comparer deux performances</h2>
+                  <p class="card-sub">Même distance requise. La progression est calculée entre la référence et la nouvelle performance.</p>
+                </div>
+              </div>
+              <div class="form-row">
+                <div class="field">
+                  <label for="cmp-a">Performance de référence (A)</label>
+                  <select id="cmp-a"></select>
+                </div>
+                <div class="field">
+                  <label for="cmp-b">Nouvelle performance (B)</label>
+                  <select id="cmp-b"></select>
+                </div>
+              </div>
+              <div id="cmp-result" class="result-area"></div>
+            </article>
+          </section>
+
+          <!-- ===================== C. PERFORMANCE ===================== -->
+          <section class="view" id="view-performance" data-view="performance" hidden>
+            <div class="view-head">
+              <div>
+                <p class="eyebrow">Performance</p>
+                <h1>Ta progression</h1>
+                <p class="view-sub">Records personnels, courbe de progression et comparaison entre périodes.</p>
+              </div>
+            </div>
+
+            <div class="card card-tight">
+              <div class="pills" id="perf-pills" role="group" aria-label="Choisir une distance"></div>
+            </div>
+
+            <div class="card stat-strip" id="perf-kpis"></div>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="card-kicker">Progression</p>
+                  <h2>Courbe chronologique</h2>
+                  <p class="card-sub" id="perf-chart-note"></p>
+                </div>
+                <div class="field field-inline">
+                  <label for="perf-metric">Afficher</label>
+                  <select id="perf-metric">
+                    <option value="time">Temps</option>
+                    <option value="pace">Allure</option>
+                    <option value="speed">Vitesse</option>
+                  </select>
+                </div>
+              </div>
+              <div class="chart-box" id="perf-chart-wrap">
+                <canvas id="chart-perf" aria-label="Courbe de progression" role="img"></canvas>
+              </div>
+              <div class="empty-inline" id="perf-chart-empty" hidden></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="card-kicker">Records</p>
+                  <h2>Records personnels par distance</h2>
+                  <p class="card-sub">Meilleur temps enregistré pour chaque distance.</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Distance</th>
+                      <th class="num">Record</th>
+                      <th>Date</th>
+                      <th class="num">Allure</th>
+                      <th class="num">Vitesse</th>
+                    </tr>
+                  </thead>
+                  <tbody id="perf-pr-body"></tbody>
+                </table>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="card-kicker">Périodes</p>
+                  <h2>Comparaison entre périodes</h2>
+                  <p class="card-sub">Par défaut : les 12 derniers mois comparés aux 12 mois précédents, sur la distance sélectionnée.</p>
+                </div>
+              </div>
+              <div class="period-grid">
+                <div class="period-box">
+                  <h3>Période A</h3>
+                  <div class="form-row">
+                    <div class="field">
+                      <label for="per-a-from">Du</label>
+                      <input id="per-a-from" type="date" />
+                    </div>
+                    <div class="field">
+                      <label for="per-a-to">Au</label>
+                      <input id="per-a-to" type="date" />
+                    </div>
+                  </div>
+                </div>
+                <div class="period-box">
+                  <h3>Période B</h3>
+                  <div class="form-row">
+                    <div class="field">
+                      <label for="per-b-from">Du</label>
+                      <input id="per-b-from" type="date" />
+                    </div>
+                    <div class="field">
+                      <label for="per-b-to">Au</label>
+                      <input id="per-b-to" type="date" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div id="per-comparison" class="result-area"></div>
+            </article>
+          </section>
+
+          <!-- ===================== D. ANALYSE DE COURSE ===================== -->
+          <section class="view" id="view-analyse" data-view="analyse" hidden>
+            <div class="view-head">
+              <div>
+                <p class="eyebrow">Analyse de course</p>
+                <h1>Analyse tes passages</h1>
+                <p class="view-sub">Régularité, portions rapides et lentes, résumé automatique par règles mathématiques.</p>
+              </div>
+              <div class="view-actions" id="ana-picker-wrap">
+                <div class="field field-inline">
+                  <label for="ana-perf">Performance à analyser</label>
+                  <select id="ana-perf"></select>
+                </div>
+              </div>
+            </div>
+            <div id="ana-content"></div>
+          </section>
+
+          <!-- ===================== E. HISTORIQUE ===================== -->
+          <section class="view" id="view-historique" data-view="historique" hidden>
+            <div class="view-head">
+              <div>
+                <p class="eyebrow">Historique</p>
+                <h1>Toutes tes performances</h1>
+                <p class="view-sub">Ajoute, modifie, supprime et exporte tes performances.</p>
+              </div>
+              <div class="view-actions">
+                <button class="btn btn-ghost" type="button" data-action="export-csv">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" /></svg>
+                  CSV
+                </button>
+                <button class="btn btn-ghost" type="button" data-action="export-json">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16" /></svg>
+                  JSON
+                </button>
+                <button class="btn btn-primary" type="button" data-action="add-perf">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+                  Ajouter
+                </button>
+              </div>
+            </div>
+
+            <article class="card card-tight">
+              <div class="filters">
+                <div class="field">
+                  <label for="hist-distance">Distance</label>
+                  <select id="hist-distance"></select>
+                </div>
+                <div class="field">
+                  <label for="hist-from">Date de début</label>
+                  <input id="hist-from" type="date" />
+                </div>
+                <div class="field">
+                  <label for="hist-to">Date de fin</label>
+                  <input id="hist-to" type="date" />
+                </div>
+                <div class="field field-btn">
+                  <button class="btn btn-ghost" type="button" data-action="reset-history-filters">Réinitialiser</button>
+                </div>
+              </div>
+            </article>
+
+            <p class="count-line" id="hist-count"></p>
+            <div id="hist-content"></div>
+          </section>
+
+          <!-- ===================== F. PARAMÈTRES ===================== -->
+          <section class="view" id="view-parametres" data-view="parametres" hidden>
+            <div class="view-head">
+              <div>
+                <p class="eyebrow">Paramètres</p>
+                <h1>Préférences et données</h1>
+                <p class="view-sub">Personnalise ton profil et gère tes données locales.</p>
+              </div>
+            </div>
+
+            <div class="grid grid-2">
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <p class="card-kicker">Profil</p>
+                    <h2>Ton identité d'athlète</h2>
+                  </div>
+                </div>
+                <div class="profile-head">
+                  <span class="avatar-lg" id="profile-avatar" aria-hidden="true">AT</span>
+                  <div>
+                    <p class="profile-name" id="profile-name">Athlète</p>
+                    <p class="profile-note">Ce pseudo apparaît sur ton dashboard.</p>
+                  </div>
+                </div>
+                <form id="pseudo-form" novalidate>
+                  <div class="field">
+                    <label for="set-pseudo">Pseudonyme</label>
+                    <input id="set-pseudo" type="text" maxlength="24" autocomplete="nickname" placeholder="Ton pseudo" />
+                  </div>
+                  <div class="form-actions">
+                    <button class="btn btn-primary" type="submit">Enregistrer le pseudo</button>
+                  </div>
+                </form>
+              </article>
+
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <p class="card-kicker">Affichage</p>
+                    <h2>Confort de lecture</h2>
+                    <p class="card-sub">Les réglages sont enregistrés automatiquement.</p>
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="set-pace-unit">Unité d'allure</label>
+                  <select id="set-pace-unit">
+                    <option value="km">Minutes par kilomètre (/km)</option>
+                    <option value="400">Minutes par 400 m (/400 m)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="set-default-distance">Distance par défaut</label>
+                  <select id="set-default-distance"></select>
+                </div>
+                <label class="check">
+                  <input id="set-hundredths" type="checkbox" />
+                  <span>Afficher les centièmes (ex. 2:04.56)</span>
+                </label>
+              </article>
+            </div>
+
+            <article class="card">
+              <div class="card-head">
+                <div>
+                  <p class="card-kicker">Données</p>
+                  <h2>Gestion des données</h2>
+                  <p class="card-sub">Tout est stocké dans ce navigateur (LocalStorage). Pense à exporter pour sauvegarder.</p>
+                </div>
+              </div>
+              <p class="data-status" id="data-status"></p>
+
+              <div class="data-group">
+                <h3 class="data-group-title">Sauvegarde</h3>
+                <div class="data-actions">
+                  <button class="btn btn-ghost" type="button" data-action="export-json">Exporter en JSON</button>
+                  <button class="btn btn-ghost" type="button" data-action="export-csv">Exporter en CSV</button>
+                  <button class="btn btn-ghost" type="button" data-action="import-json">Importer un JSON</button>
+                </div>
+              </div>
+
+              <div class="data-group">
+                <h3 class="data-group-title">Données de démonstration</h3>
+                <div class="data-actions">
+                  <button class="btn btn-ghost" type="button" id="btnLoadDemo">Charger les données de démo</button>
+                  <button class="btn btn-ghost" type="button" id="btnDeleteDemo">Supprimer les données de démo</button>
+                </div>
+              </div>
+
+              <div class="data-group">
+                <h3 class="data-group-title">Réinitialisation</h3>
+                <div class="data-actions">
+                  <button class="btn btn-danger" type="button" id="btnDeleteAll">Supprimer toutes les performances</button>
+                </div>
+              </div>
+
+              <input type="file" id="importFile" accept=".json,application/json" hidden />
+              <div id="import-report"></div>
+            </article>
+
+            <article class="card about-card">
+              <div class="about-brand" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5.5 19V10.8A5.3 5.3 0 0 1 10.8 5.5H19" />
+                  <path d="M9.8 19v-6.7A2.5 2.5 0 0 1 12.3 9.8H19" opacity=".72" />
+                  <circle cx="18.7" cy="17.2" r="1.5" fill="#35D6BC" stroke="none" />
+                </svg>
+              </div>
+              <div>
+                <h2>PaceLab V1 — Understand your performance.</h2>
+                <p class="about-text">
+                  Application gratuite (0 €) pour les athlètes du 400 m au 3 000 m.
+                  Les analyses reposent sur des règles mathématiques simples : aucune IA n'est utilisée dans cette version.
+                  Aucun compte, aucun serveur : tes données restent sur cet appareil.
+                </p>
+              </div>
+            </article>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- ===================== DIALOGUE : PERFORMANCE ===================== -->
+    <dialog class="dialog" id="perfDialog" aria-labelledby="pf-title">
+      <form id="perfForm" class="dialog-body" novalidate>
+        <div class="dialog-head">
+          <div>
+            <p class="card-kicker">Performance</p>
+            <h2 id="pf-title">Ajouter une performance</h2>
+          </div>
+          <button class="icon-btn" type="button" id="pf-close" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="pf-distance">Distance</label>
+            <select id="pf-distance"></select>
+          </div>
+          <div class="field">
+            <label for="pf-time">Temps (m:ss ou m:ss.cc)</label>
+            <input id="pf-time" type="text" inputmode="decimal" placeholder="2:04,56" autocomplete="off" spellcheck="false" />
+            <p class="field-hint" id="pf-time-hint">Exemple : 2:04 pour 2 min 04 s.</p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="pf-date">Date</label>
+            <input id="pf-date" type="date" />
+          </div>
+          <div class="field">
+            <label for="pf-type">Type de performance</label>
+            <select id="pf-type">
+              <option value="course">Course</option>
+              <option value="chrono">Chrono-test</option>
+              <option value="entrainement">Entraînement</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="pf-splits-step">Temps intermédiaires (optionnel)</label>
+          <select id="pf-splits-step"></select>
+          <p class="field-hint" id="pf-splits-hint">Laisse vide les passages que tu ne connais pas. Le temps final sert d'arrivée.</p>
+        </div>
+        <div class="split-grid" id="pf-splits-fields"></div>
+
+        <div class="field">
+          <label for="pf-comment">Commentaire (optionnel)</label>
+          <textarea id="pf-comment" maxlength="300" placeholder="Ressenti, lieu, conditions de course…"></textarea>
+        </div>
+
+        <p class="form-error" id="pf-error" role="alert" hidden></p>
+
+        <div class="dialog-actions">
+          <button class="btn btn-ghost" type="button" id="pf-cancel">Annuler</button>
+          <button class="btn btn-primary" type="submit" id="pf-submit">Ajouter la performance</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ===================== DIALOGUE : OBJECTIF ===================== -->
+    <dialog class="dialog dialog-sm" id="goalDialog" aria-labelledby="goal-title">
+      <form id="goalForm" class="dialog-body" novalidate>
+        <div class="dialog-head">
+          <div>
+            <p class="card-kicker">Objectif sportif</p>
+            <h2 id="goal-title">Définir un objectif</h2>
+          </div>
+          <button class="icon-btn" type="button" id="goal-close" aria-label="Fermer">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <p class="dialog-lead">Choisis un chrono cible sur une distance : PaceLab suit l'écart avec ton record et ta progression.</p>
+        <div class="form-row">
+          <div class="field">
+            <label for="goal-distance">Distance</label>
+            <select id="goal-distance"></select>
+          </div>
+          <div class="field">
+            <label for="goal-time">Chrono cible</label>
+            <input id="goal-time" type="text" inputmode="decimal" placeholder="2:00" autocomplete="off" spellcheck="false" />
+            <p class="field-hint" id="goal-hint">Exemples : 2:00 · 4:15,50</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="goal-date">Échéance (optionnel)</label>
+          <input id="goal-date" type="date" />
+          <p class="field-hint">Un repère dans le calendrier, sans pression.</p>
+        </div>
+        <p class="form-error" id="goal-error" role="alert" hidden></p>
+        <div class="dialog-actions dialog-actions-split">
+          <button class="btn btn-danger btn-sm" type="button" id="goal-delete" hidden>Supprimer cet objectif</button>
+          <span class="dialog-actions-right">
+            <button class="btn btn-ghost" type="button" id="goal-cancel">Annuler</button>
+            <button class="btn btn-primary" type="submit" id="goal-submit">Enregistrer l'objectif</button>
+          </span>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- ===================== DIALOGUE : CONFIRMATION ===================== -->
+    <dialog class="dialog dialog-sm" id="confirmDialog" aria-labelledby="confirm-title">
+      <div class="dialog-body">
+        <h2 id="confirm-title"></h2>
+        <p class="confirm-text" id="confirm-message"></p>
+        <div class="dialog-actions">
+          <button class="btn btn-ghost" type="button" id="confirm-cancel">Annuler</button>
+          <button class="btn btn-danger" type="button" id="confirm-ok">Confirmer</button>
+        </div>
+      </div>
+    </dialog>
+
+    <div class="toasts" id="toasts" aria-live="polite"></div>
+
+    <script src="assets/vendor/chart.umd.min.js"></script>
+    <script src="assets/js/calc.js"></script>
+    <script src="assets/js/analysis.js"></script>
+    <script src="assets/js/storage.js"></script>
+    <script src="assets/js/charts.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>
