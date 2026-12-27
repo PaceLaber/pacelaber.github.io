@@ -158,7 +158,7 @@ function parseTime(raw) {
   };
 }
 
-  }
+  
 
   /*
    * Affiche des secondes au format "m:ss.cc".
