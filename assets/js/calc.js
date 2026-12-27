@@ -52,46 +52,112 @@
     return d.getFullYear() === parts[0] && d.getMonth() === parts[1] - 1 && d.getDate() === parts[2];
   }
 
-  /* ---------- Lecture et affichage des temps ---------- */
+ 
+/* ---------- Lecture et affichage des temps ---------- */
 
-  /*
-   * Transforme un texte en secondes.
-   * Formats acceptés : "2:04", "2:04.56", "2:04,56", "124.56", "124".
-   * Retourne { ok: true, seconds } ou { ok: false, error }.
-   */
-  function parseTime(raw) {
-    if (raw === null || raw === undefined) return { ok: false, error: "Saisis un temps." };
-    var s = String(raw).trim().replace(/\s+/g, "").replace(/,/g, ".");
-    if (!s) return { ok: false, error: "Saisis un temps." };
+/*
+ * Transforme un texte en secondes.
+ * Formats acceptés :
+ * "2:04", "2:04.56", "2:04,56",
+ * "2.04" (minutes.secondes),
+ * "124.56" (secondes.centiemes),
+ * "124" (secondes).
+ */
+function parseTime(raw) {
+  if (raw === null || raw === undefined) {
+    return { ok: false, error: "Saisis un temps." };
+  }
 
-    var tooManyDecimals = /^\d{1,2}:\d{1,2}\.\d{3,}$|^\d{1,4}\.\d{3,}$/.test(s);
-    if (tooManyDecimals) {
-      return { ok: false, error: "Deux décimales maximum (centièmes), par exemple 2:04.56." };
+  var s = String(raw).trim().replace(/\s+/g, "").replace(/,/g, ".");
+
+  if (!s) {
+    return { ok: false, error: "Saisis un temps." };
+  }
+
+  var seconds;
+  var m;
+
+  // Format minutes:secondes ou minutes:secondes.centiemes
+  m = s.match(/^(\d{1,2}):(\d{1,2})(?:\.(\d{1,2}))?$/);
+
+  if (m) {
+    var min = Number(m[1]);
+    var sec = Number(m[2]);
+
+    if (sec > 59) {
+      return {
+        ok: false,
+        error: "Les secondes vont de 0 à 59."
+      };
     }
 
-    var seconds;
-    var m = s.match(/^(\d{1,2}):(\d{1,2})(?:\.(\d{1,2}))?$/);
+    var frac = m[3] ? Number(m[3].padEnd(2, "0")) : 0;
+    seconds = min * 60 + sec + frac / 100;
+
+  } else {
+
+    // Format minutes.secondes (exemple : 2.04)
+    m = s.match(/^(\d{1,2})\.(\d{1,2})$/);
+
     if (m) {
-      var min = Number(m[1]);
-      var sec = Number(m[2]);
-      if (sec > 59) {
-        return { ok: false, error: "Les secondes vont de 0 à 59 (exemple : 2:04.56)." };
+      var min2 = Number(m[1]);
+      var sec2 = Number(m[2]);
+
+      if (sec2 > 59) {
+        return {
+          ok: false,
+          error: "Les secondes vont de 0 à 59."
+        };
       }
-      var frac = m[3] ? Number(m[3].padEnd(2, "0")) : 0;
-      seconds = min * 60 + sec + frac / 100;
+
+      seconds = min2 * 60 + sec2;
+
     } else {
-      var m2 = s.match(/^(\d{1,4})(?:\.(\d{1,2}))?$/);
-      if (!m2) {
-        return { ok: false, error: "Format invalide. Utilise minutes:secondes (exemple : 2:04 ou 2:04,56)." };
+
+      // Format secondes.centiemes (exemple : 124.56)
+      m = s.match(/^(\d{3,4})\.(\d{1,2})$/);
+
+      if (m) {
+        var frac2 = Number(m[2].padEnd(2, "0"));
+        seconds = Number(m[1]) + frac2 / 100;
+
+      } else {
+
+        // Format secondes entières (exemple : 124)
+        m = s.match(/^(\d{1,4})$/);
+
+        if (!m) {
+          return {
+            ok: false,
+            error: "Format invalide. Utilise 2.04 ou 2:04."
+          };
+        }
+
+        seconds = Number(m[1]);
       }
-      var frac2 = m2[2] ? Number(m2[2].padEnd(2, "0")) : 0;
-      seconds = Number(m2[1]) + frac2 / 100;
     }
+  }
 
-    if (seconds <= 0) return { ok: false, error: "Le temps doit être supérieur à 0." };
-    if (seconds > 3600) return { ok: false, error: "Le temps ne peut pas dépasser 60 minutes." };
+  if (seconds <= 0) {
+    return {
+      ok: false,
+      error: "Le temps doit être supérieur à 0."
+    };
+  }
 
-    return { ok: true, seconds: round2(seconds) };
+  if (seconds > 3600) {
+    return {
+      ok: false,
+      error: "Le temps ne peut pas dépasser 60 minutes."
+    };
+  }
+
+  return {
+    ok: true,
+    seconds: round2(seconds)
+  };
+}
+
   }
 
   /*
