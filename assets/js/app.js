@@ -580,6 +580,12 @@
     refreshData();
     Charts.destroy("chart-dash");
     var cont = $("dash-content");
+    var installButtonHTML =
+  '<div class="install-app-banner">' +
+  '<button type="button" class="btn btn-primary" id="installPaceLabBtn">' +
+  '↓ Télécharger PaceLab' +
+  '</button>' +
+  '</div>';
     var perfs = performances;
     var demoN = perfs.filter(function (p) { return p.demo; }).length;
     var realN = perfs.length - demoN;
@@ -618,7 +624,8 @@
     /* État vide élégant et encourageant (aucune fausse donnée). */
     if (!perfs.length) {
       cont.innerHTML =
-        '<article class="card empty-state">' +
+      installButtonHTML +
+      '<article class="card empty-state">' +
         '<div class="empty-icon" aria-hidden="true">' + ICONS.track + "</div>" +
         "<h2>Ta progression commence au premier chrono</h2>" +
         "<p>Ajoute une course, un chrono-test ou une séance. PaceLab calcule ta vitesse, ton allure et tes passages, puis suit tes records et tes objectifs.</p>" +
@@ -727,10 +734,10 @@
       '<ul class="recent-list">' + recent + "</ul></article>";
 
     cont.innerHTML =
+      installButtonHTML +
       '<div class="dash-grid">' + chartCard + '<div class="dash-side">' + latestCard + goalsCardHTML() + "</div></div>" +
       prCard +
       '<div class="dash-bottom">' + recentCard + quickActionsHTML() + "</div>";
-
     if (list.length >= 2) {
       Charts.lineChart("chart-dash", {
         labels: list.map(function (p) { return formatDateShort(p.date); }),
@@ -2007,6 +2014,25 @@
     });
   }
 
+  let deferredInstallPrompt = null;
+
+window.addEventListener("beforeinstallprompt", function (event) {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+});
+
+document.addEventListener("click", async function (event) {
+  var button = event.target.closest && event.target.closest("#installPaceLabBtn");
+if (!button) return;
+
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+  } else {
+    alert("Pour installer PaceLab : ouvre le menu ⋮ de Chrome, puis choisis « Installer l'application » ou « Ajouter à l'écran d'accueil ».");
+  }
+});
   function init() {
     if (window.Chart) Charts.setupDefaults();
     initStaticControls();
