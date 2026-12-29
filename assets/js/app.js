@@ -580,17 +580,18 @@
     refreshData();
     Charts.destroy("chart-dash");
     var cont = $("dash-content");
-    var installButtonHTML = paceLabIsInstalled ? "" :
+   
+var installButtonHTML =
   '<div class="install-app-banner">' +
-  '<button type="button" class="btn btn-primary" id="installPaceLabBtn">' +
-  '↓ Télécharger PaceLab' +
-  '</button>' +
+  (paceLabIsInstalled ? '' :
+    '<button type="button" class="btn btn-primary" id="installPaceLabBtn">' +
+    '↓ Télécharger PaceLab' +
+    '</button>') +
+  '<a href="./assets/pacelab-ai.html" class="btn btn-primary">' +
+  '✦ Ouvrir PaceLab AI' +
+  '</a>' +
   '</div>';
-  '<div class="install-app-banner">' +
-  '<button type="button" class="btn btn-primary" id="installPaceLabBtn">' +
-  '↓ Télécharger PaceLab' +
-  '</button>' +
-  '</div>';
+  
     var perfs = performances;
     var demoN = perfs.filter(function (p) { return p.demo; }).length;
     var realN = perfs.length - demoN;
