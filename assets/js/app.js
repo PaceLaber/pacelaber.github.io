@@ -580,7 +580,12 @@
     refreshData();
     Charts.destroy("chart-dash");
     var cont = $("dash-content");
-    var installButtonHTML =
+    var installButtonHTML = paceLabIsInstalled ? "" :
+  '<div class="install-app-banner">' +
+  '<button type="button" class="btn btn-primary" id="installPaceLabBtn">' +
+  '↓ Télécharger PaceLab' +
+  '</button>' +
+  '</div>';
   '<div class="install-app-banner">' +
   '<button type="button" class="btn btn-primary" id="installPaceLabBtn">' +
   '↓ Télécharger PaceLab' +
@@ -2015,7 +2020,16 @@
   }
 
   let deferredInstallPrompt = null;
+  var paceLabIsInstalled =
+  window.matchMedia("(display-mode: standalone)").matches ||
+  window.navigator.standalone === true;
+  window.addEventListener("appinstalled", function () {
+  paceLabIsInstalled = true;
+  deferredInstallPrompt = null;
 
+  var banner = document.querySelector(".install-app-banner");
+  if (banner) banner.remove();
+});
 window.addEventListener("beforeinstallprompt", function (event) {
   event.preventDefault();
   deferredInstallPrompt = event;
